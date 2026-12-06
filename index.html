@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bryan Weaver - Senior Software Developer</title>
+  <title>Bryan Weaver - Senior Full-Stack Developer</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
@@ -156,7 +156,7 @@
     /* Skills */
     .skills-grid {
       display: grid;
-      grid-template-columns: 120px 1fr;
+      grid-template-columns: 130px 1fr;
       gap: 6px 16px;
     }
 
@@ -357,14 +357,38 @@
       background: #1d4ed8;
     }
 
+    /* PDF only: two pages, white paper, headings that parsers read as whole words */
+    @media print {
+      @page { margin: 0.38in 0.25in 0.22in; }
+      @page :first { margin-top: 0.22in; }
+      body { background: #fff; }
+      header { padding-top: 22px; }
+      header h1 { letter-spacing: 0; }
+      header .subtitle, .section-title { letter-spacing: 0.4px; }
+      .section-title { break-after: avoid; }
+      .contact-row { gap: 12px; font-size: 9pt; margin-top: 10px; }
+      main { padding-top: 10px; padding-bottom: 0; }
+      section { margin-bottom: 11px; }
+      .summary p { line-height: 1.5; }
+      .skills-grid { row-gap: 3px; }
+      .job { margin-bottom: 7px; }
+      .job ul { margin-top: 3px; }
+      .job li { margin-bottom: 1px; line-height: 1.38; }
+      .project { margin-bottom: 6px; }
+      .project-desc { line-height: 1.4; margin-top: 1px; }
+    }
   </style>
 </head>
 <body>
   <div class="resume">
     <header>
       <h1>Bryan Weaver</h1>
-      <div class="subtitle">Senior Software Developer</div>
+      <div class="subtitle">Senior Full-Stack Developer</div>
       <div class="contact-row">
+        <span class="contact-item">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+          U.S. Citizen
+        </span>
         <span class="contact-item">
           <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
           <a href="mailto:weaverb9@gmail.com">weaverb9@gmail.com</a>
@@ -393,7 +417,7 @@
       <section>
         <div class="section-title">Summary</div>
         <div class="summary">
-          <p>Senior developer with 12+ years shipping production software, now building full products around AI. At Pennymac, ships developer tooling - cursor-agent-kit and an AI-powered merge-request reviewer. Independent ventures: Bulletproof Test Prep (Claude-powered SaaS), Claude Agent Kit (published Claude Code plugin), and Mewscast (autonomous journalism bot).</p>
+          <p>Senior full-stack developer with 12+ years of web application development and a B.S. in Computer Science. Builds front ends and back ends in TypeScript, JavaScript, Node.js, React and Next.js on AWS (Lambda, S3, RDS, DynamoDB, CDK), with PostgreSQL and Docker. Ships products on Supabase and Vercel. Brings AI integration into daily engineering work at Pennymac and teaches others to use it. Experienced in access controls and reporting dashboards.</p>
         </div>
       </section>
 
@@ -404,17 +428,26 @@
           <span class="skill-label">Languages</span>
           <span class="skill-value">TypeScript, JavaScript, Python, C#, SQL, HTML, CSS</span>
 
-          <span class="skill-label">Frontend</span>
-          <span class="skill-value">React, Next.js (App Router), Vue, Tailwind CSS, shadcn/ui, Redux, Zustand, TanStack Query</span>
-
           <span class="skill-label">Backend</span>
-          <span class="skill-value">Node.js, Express, Supabase, AWS Lambda, AWS Amplify (AppSync, DynamoDB), Firebase</span>
+          <span class="skill-value">Node.js, REST APIs, Supabase, Firebase; familiar with Express</span>
 
-          <span class="skill-label">Data & AI</span>
-          <span class="skill-value">PostgreSQL, Anthropic Claude Code/API, OpenAI API, Grok API</span>
+          <span class="skill-label">Frontend</span>
+          <span class="skill-value">React, Next.js (App Router), Vue, Angular, Tailwind CSS, shadcn/ui, Redux, Zustand, TanStack Query</span>
 
-          <span class="skill-label">Infrastructure</span>
-          <span class="skill-value">AWS CDK, GitHub Actions, Vercel, Git, Sentry, Stripe, Capacitor (iOS/Android)</span>
+          <span class="skill-label">Cloud (AWS)</span>
+          <span class="skill-value">Lambda, S3, RDS, DynamoDB, CDK, Amplify (AppSync)</span>
+
+          <span class="skill-label">Databases</span>
+          <span class="skill-value">PostgreSQL, DynamoDB, Cosmos DB; familiar with MySQL; relational and NoSQL schema design</span>
+
+          <span class="skill-label">DevOps</span>
+          <span class="skill-value">Docker, Git, GitHub Actions, CI/CD, Vercel, Sentry, Stripe, Capacitor (iOS/Android)</span>
+
+          <span class="skill-label">AI</span>
+          <span class="skill-value">Claude API and Claude Code, OpenAI API, Gemini API, Grok API, Cursor, LLM integration, agent and tool development for AI harnesses, AI code review</span>
+
+          <span class="skill-label">Security &amp; Data</span>
+          <span class="skill-value">Role-based and row-level access control, dashboards, Recharts, CSV/XLSX export</span>
 
           <span class="skill-label">Testing</span>
           <span class="skill-value">Vitest, Playwright, Jest, React Testing Library, TDD, BDD</span>
@@ -424,8 +457,6 @@
       <!-- Experience -->
       <section>
         <div class="section-title">Experience</div>
-
-        <!-- Pennymac -->
         <div class="job">
           <div class="job-header">
             <span class="job-company">Pennymac</span>
@@ -436,29 +467,29 @@
             <span class="job-location">Remote</span>
           </div>
           <ul>
-            <li>Owned and shipped across 60+ repositories on a small team using TypeScript, React, Next.js, Python, and AWS (CDK, Lambda). Evaluated developer candidates across multiple teams.</li>
-            <li>Built cursor-agent-kit, a set of skills, agents, and workflows that automate development processes, with adoption growing across the company. Also built an AI-powered merge request reviewer now being integrated into team CI/CD pipelines to improve developer velocity.</li>
+            <li>Own front-end and back-end development across 60+ repositories on a small team, using TypeScript, React, Next.js, Node.js, Python and AWS (Lambda, S3, RDS, DynamoDB, CDK).</li>
+            <li>Integrated AI into engineering workflows: built an AI-powered merge-request reviewer now being added to team CI/CD pipelines, and cursor-agent-kit, a set of agents and workflows adopted across the company.</li>
+            <li>Evaluated developer candidates across multiple teams.</li>
           </ul>
         </div>
 
-        <!-- Bulletproof Test Prep -->
         <div class="job">
           <div class="job-header">
-            <span class="job-company">Bulletproof Test Prep LLC</span>
+            <span class="job-company">Bulletproof Test Prep LLC and Bulletproof Real Estate Test Prep LLC</span>
             <span class="job-dates">Sep 2025 - Present</span>
           </div>
           <div class="job-meta">
-            <span class="job-title">Co-Founder</span>
+            <span class="job-title">Co-Founder; Founder (Agent Prep, Nov 2026)</span>
             <span class="job-location">Houston, TX</span>
           </div>
           <ul>
-            <li>Co-founded and leads engineering for an adaptive learning SaaS that helps aspiring home inspectors pass the NHIE.</li>
-            <li>Multi-tenant Next.js + Supabase application (B2C + B2B white-label) with an intelligent quiz engine and taxonomy-based mastery tracking.</li>
-            <li>Stripe-powered subscriptions; AI-driven customer support system built on Claude.</li>
+            <li>Lead engineering for licensing exam study platforms (home inspector and real estate) built on a shared multi-tenant Next.js, TypeScript, Supabase and Vercel engine.</li>
+            <li>Enforced access controls in the database with row-level security, including company-scoped policies for partner organizations.</li>
+            <li>Built reporting and data visualization for partner organizations: cohort outcome dashboards with CSV and XLSX export.</li>
+            <li>Built a quiz engine, mastery tracking, Stripe subscriptions and an AI-powered support system on Claude.</li>
           </ul>
         </div>
 
-        <!-- Loomis - Manager -->
         <div class="job">
           <div class="job-header">
             <span class="job-company">Loomis Armored US</span>
@@ -469,12 +500,11 @@
             <span class="job-location">Houston, TX</span>
           </div>
           <ul>
-            <li>Built a development team from scratch - interviewed, hired, and onboarded 3 engineers, establishing a collaborative culture focused on learning and iterative improvement.</li>
-            <li>Overhauled development processes to increase transparency and accountability, and led remediation of security audit findings across multiple applications.</li>
+            <li>Built a development team from scratch: interviewed, hired and onboarded 3 engineers.</li>
+            <li>Overhauled development processes to increase transparency and accountability.</li>
           </ul>
         </div>
 
-        <!-- Loomis - Senior Dev -->
         <div class="job">
           <div class="job-header">
             <span class="job-company">Loomis Armored US</span>
@@ -485,12 +515,11 @@
             <span class="job-location">Houston, TX</span>
           </div>
           <ul>
-            <li>Owned development across 25+ applications spanning legacy .NET Framework to modern React/Redux front ends.</li>
-            <li>Introduced clean architecture patterns across all greenfield projects, creating codebases that were easier for the team to understand, test, and extend.</li>
+            <li>Owned development across 25+ applications, from legacy .NET Framework to React/Redux front ends.</li>
+            <li>Introduced clean architecture patterns across all greenfield projects, making codebases easier to understand, test and extend.</li>
           </ul>
         </div>
 
-        <!-- YNET -->
         <div class="job">
           <div class="job-header">
             <span class="job-company">YNET Consulting LLC</span>
@@ -501,23 +530,22 @@
             <span class="job-location">Houston, TX</span>
           </div>
           <ul>
-            <li>Led design and development of a cross-platform desktop application (Angular, Electron, Cosmos DB) for public school tardy tracking - scoping, architecting, and delivering the full product.</li>
-            <li>Shipped production features in Angular, React, and Vue.js across engagements for clients in education, events, and health/wellness.</li>
+            <li>Scoped, architected and delivered a cross-platform desktop app (Angular, Electron, Cosmos DB) for public school tardy tracking.</li>
+            <li>Shipped production features in Angular, React and Vue.js for clients in education, events and health and wellness.</li>
           </ul>
         </div>
 
-        <!-- Earlier roles - compact -->
         <div class="job">
           <div class="job-header">
             <span class="job-company">We Are Mammoth</span>
             <span class="job-dates">Apr 2016 - Apr 2017</span>
           </div>
           <div class="job-meta">
-            <span class="job-title">Product Support & Maintenance Engineer</span>
+            <span class="job-title">Product Support and Maintenance Engineer</span>
             <span class="job-location">Houston, TX</span>
           </div>
           <ul>
-            <li>Shipped features and resolved bugs for two SaaS products (DoneDone and KinHR), developing deep empathy for end users through direct customer support and feedback loops.</li>
+            <li>Shipped features and resolved bugs for two SaaS products (DoneDone and KinHR), working directly with users through support and feedback loops.</li>
           </ul>
         </div>
 
@@ -527,12 +555,12 @@
             <span class="job-dates">Jul 2013 - Jan 2016</span>
           </div>
           <div class="job-meta">
-            <span class="job-title">Software Consultant (Junior &rarr; Associate)</span>
+            <span class="job-title">Software Consultant (Junior to Associate)</span>
             <span class="job-location">Houston, TX</span>
           </div>
           <ul>
-            <li>Led development of a scholarship management system coordinating millions of dollars in awards - first major ownership experience, learning to navigate ambiguity and deliver independently.</li>
-            <li>Designed and built a barcode-driven pipe tracking module for enterprise software from scratch, earning direct client acclaim as a junior engineer.</li>
+            <li>Led development of a scholarship management system coordinating millions of dollars in awards.</li>
+            <li>Designed and built a barcode-driven pipe tracking module for enterprise software.</li>
           </ul>
         </div>
       </section>
